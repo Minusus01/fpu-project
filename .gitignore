@@ -1,0 +1,9 @@
+# File sinh ra khi build và mo phong
+/build/
+*.vvp
+*.vcd
+*.fst
+
+# File tam
+*.log
+*.tmp
