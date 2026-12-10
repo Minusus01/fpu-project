@@ -3,8 +3,11 @@
 
 ## Objective
 
-Design and simulate a 32-bit floating-point arithmetic unit
-supporting addition, subtraction, multiplication, and division.
+Using Verilog to design and simulate a simple Single-precision Floating-point Unit that performs 4 fundamental arithmetic operations: addition, subtraction, multiplication, and division.
+
+## Compiling & Simulating an example
+Compiling: simply run `iverilog -o ./build/fpu.vvp ./rtl/fpu_top.v ./tb/tb_fpu.v` in project root folder
+Simulating: run `vvp ./build/fpu.vvp`
 
 ## Tools
 
