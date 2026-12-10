@@ -7,6 +7,7 @@ Using Verilog to design and simulate a simple Single-precision Floating-point Un
 
 ## Compiling & Simulating an example
 Compiling: simply run `iverilog -o ./build/fpu.vvp ./rtl/fpu_top.v ./tb/tb_fpu.v` in project root folder
+
 Simulating: run `vvp ./build/fpu.vvp`
 
 ## Tools
