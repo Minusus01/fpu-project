@@ -5,16 +5,28 @@
 
 Using Verilog to design and simulate a simple Single-precision Floating-point Unit that performs 4 fundamental arithmetic operations: addition, subtraction, multiplication, and division.
 
-## Compiling & Simulating an example
-Compiling: simply run `iverilog -o ./build/fpu.vvp ./rtl/fpu_top.v ./tb/tb_fpu.v` in project root folder
+## Compiling
+Testbench example: `iverilog -grelative-include -o ./build/fpu.vvp ./rtl/fpu_top.v ./tb/tb_fpu.v` in project root folder
 
-Simulating: run `vvp ./build/fpu.vvp`
+Testbench A (correctness): `iverilog -grelative-include -o ./build/fpu_a.vvp ./rtl/fpu_top.v ./tb/tb_A.v`
+
+Testbench B (performance & analysis): `iverilog -grelative-include -o ./build/fpu_b.vvp ./rtl/fpu_top.v ./tb/tb_B.v`
+
+## Simulating
+Testbench example: `vvp ./build/fpu.vvp`
+
+Testbench A: `vvp ./build/fpu_a.vvp`
+
+Testbench B: `vvp ./build/fpu_b.vvp`
+
+Generated files are placed in `./build`
 
 ## Tools
 
 - Verilog
 - Icarus Verilog
-- GTKWave
+- GTKWave: Visualizing signals
+- Softfloat library: Generating input vectors and expected outputs
 - Git
 
 ## Project structure
