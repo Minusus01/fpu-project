@@ -1,5 +1,5 @@
 module fpu_mul (
-    input wire [1:0]  opcode, // changed is_sub into opcode, the second bit denotes subtraction mode
+    input wire [1:0]  opcode,
     input wire clk,
     input wire rst,
 
