@@ -1,4 +1,4 @@
-`include "unpacker.v" // include submodules for compiling
+`include "pre_processor.v" // include submodules for compiling
 `include "post_processor.v"
 `include "fpu_add_sub.v"
 `include "fpu_mul.v"
@@ -23,12 +23,12 @@ module fpu_top( // the top wrapper
     output wire f_overflow,
     output wire f_inexact
 );
-    // unpacker
+    // pre processor
     wire                sign_a, sign_b;
     wire signed [9:0]   exp_a, exp_b;
     wire [23:0]         man_a, man_b;
-    wire                a_nan, a_inf, a_zero, a_norm, a_sub;
-    wire                b_nan, b_inf, b_zero, b_norm, b_sub;
+    wire                a_nan, a_inf, a_zero;
+    wire                b_nan, b_inf, b_zero;
 
     // mul output
     wire                sign_mul;
@@ -67,22 +67,22 @@ module fpu_top( // the top wrapper
 
 
     // wire to submodules
-    unpacker u_unp (
+    pre_processor u_pre (
         .op_a(op_a), .op_b(op_b), // input
         .sign_a(sign_a), .sign_b(sign_b),
         .exp_a(exp_a), .exp_b(exp_b),
         .man_a(man_a), .man_b(man_b),
-        .a_nan(a_nan), .a_inf(a_inf), .a_zero(a_zero), .a_norm(a_norm), .a_sub(a_sub),
-        .b_nan(b_nan), .b_inf(b_inf), .b_zero(b_zero), .b_norm(b_norm), .b_sub(b_sub)
+        .a_nan(a_nan), .a_inf(a_inf), .a_zero(a_zero),
+        .b_nan(b_nan), .b_inf(b_inf), .b_zero(b_zero)
     );
 
     fpu_mul u_mul (
         // input
         .clk(clk), .rst(rst), .opcode(opcode),
         .sign_a(sign_a), .exp_a(exp_a), .man_a(man_a),
-        .a_nan(a_nan), .a_inf(a_inf), .a_zero(a_zero), .a_norm(a_norm), .a_sub(a_sub),
+        .a_nan(a_nan), .a_inf(a_inf), .a_zero(a_zero),
         .sign_b(sign_b), .exp_b(exp_b), .man_b(man_b),
-        .b_nan(b_nan), .b_inf(b_inf), .b_zero(b_zero), .b_norm(b_norm), .b_sub(b_sub),
+        .b_nan(b_nan), .b_inf(b_inf), .b_zero(b_zero),
 
         // output
         .sticky_out(sticky_mul),
@@ -94,9 +94,9 @@ module fpu_top( // the top wrapper
         // input
         .clk(clk), .rst(rst), .opcode(opcode),
         .sign_a(sign_a), .exp_a(exp_a), .man_a(man_a),
-        .a_nan(a_nan), .a_inf(a_inf), .a_zero(a_zero), .a_norm(a_norm), .a_sub(a_sub),
+        .a_nan(a_nan), .a_inf(a_inf), .a_zero(a_zero),
         .sign_b(sign_b), .exp_b(exp_b), .man_b(man_b),
-        .b_nan(b_nan), .b_inf(b_inf), .b_zero(b_zero), .b_norm(b_norm), .b_sub(b_sub),
+        .b_nan(b_nan), .b_inf(b_inf), .b_zero(b_zero),
 
         // output
         .sticky_out(sticky_div),
@@ -108,9 +108,9 @@ module fpu_top( // the top wrapper
         // input
         .clk(clk), .rst(rst), .opcode(opcode),
         .sign_a(sign_a), .exp_a(exp_a), .man_a(man_a),
-        .a_nan(a_nan), .a_inf(a_inf), .a_zero(a_zero), .a_norm(a_norm), .a_sub(a_sub),
+        .a_nan(a_nan), .a_inf(a_inf), .a_zero(a_zero),
         .sign_b(sign_b), .exp_b(exp_b), .man_b(man_b),
-        .b_nan(b_nan), .b_inf(b_inf), .b_zero(b_zero), .b_norm(b_norm), .b_sub(b_sub),
+        .b_nan(b_nan), .b_inf(b_inf), .b_zero(b_zero),
 
         // output
         .sticky_out(sticky_as),
@@ -118,7 +118,7 @@ module fpu_top( // the top wrapper
         .out_nan(as_nan), .out_inf(as_inf), .out_zero(as_zero)
     );
 
-    post_processor u_pp (
+    post_processor u_post (
         // input (taken from the selected unnormalized values)
         .clk(clk), .rst(rst),
         .sign_in(sign_sel), .exp_in(exp_sel), .man_in(man_sel), .sticky_in(sticky_sel),

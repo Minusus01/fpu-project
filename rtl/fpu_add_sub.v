@@ -4,25 +4,21 @@ module fpu_add_sub (
     input wire clk,
     input wire rst,
 
-    // Inputs from Unpacker (operand A)
+    // Inputs from pre processor (operand A)
     input wire        sign_a,
     input wire signed [9:0]  exp_a,
     input wire [23:0] man_a,
     input wire        a_nan,
     input wire        a_inf,
     input wire        a_zero,
-    input wire        a_norm,
-    input wire        a_sub,
 
-    // Inputs from Unpacker (operand B)
+    // Inputs from pre processor (operand B)
     input wire        sign_b,
     input wire signed [9:0]  exp_b,
     input wire [23:0] man_b,
     input wire        b_nan,
     input wire        b_inf,
     input wire        b_zero,
-    input wire        b_norm,
-    input wire        b_sub,
 
     // Unnormalized outputs to Post-processing
     output reg              sign_out,

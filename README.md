@@ -8,25 +8,21 @@ Using Verilog to design and simulate a simple Single-precision Floating-point Un
 ## Compiling
 Testbench example: `iverilog -grelative-include -o ./build/fpu.vvp ./rtl/fpu_top.v ./tb/tb_fpu.v` in project root folder
 
-Testbench A (correctness): `iverilog -grelative-include -o ./build/fpu_a.vvp ./rtl/fpu_top.v ./tb/tb_A.v`
-
-Testbench B (performance & analysis): `iverilog -grelative-include -o ./build/fpu_b.vvp ./rtl/fpu_top.v ./tb/tb_B.v`
+Correctness test: `iverilog -grelative-include -o ./build/fpu_a.vvp ./rtl/fpu_top.v ./tb/tb_A.v`
 
 ## Simulating
 Testbench example: `vvp ./build/fpu.vvp`
 
-Testbench A: `vvp ./build/fpu_a.vvp`
-
-Testbench B: `vvp ./build/fpu_b.vvp`
+Correctness test: `vvp ./build/fpu_a.vvp`
 
 Generated files are placed in `./build`
 
 ## Tools
 
 - Verilog
-- Icarus Verilog
+- Icarus Verilog: Compiling and simulating verilog design
 - GTKWave: Visualizing signals
-- Softfloat library: Generating input vectors and expected outputs
+- Berkeley SoftFloat (https://github.com/ucb-bar/berkeley-softfloat-3): Generating input vectors and expected outputs
 - Git
 
 ## Project structure

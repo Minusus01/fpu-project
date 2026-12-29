@@ -109,6 +109,11 @@ module post_processor(
 
     wire overflow = (exp_final >= 12'sd255);
 
+    // IEEE 754 tininess after rounding (unbounded exponent range, RNE):
+    // Only not tiny if exp_adj == 0 and the 24-bit normalized significand rounds up to 2^-126.
+    wire not_tiny_after_round = (exp_adj == 12'sd0) && (&man_norm[47:24]) && man_norm[23];
+    wire tiny_after_round     = sub_path && !not_tiny_after_round;
+
     
     // 6. Select result: NaN > Inf > Zero > overflow > normal/subnormal
     reg [31:0] res;
@@ -138,7 +143,7 @@ module post_processor(
         end else begin
             res    <= {sign_in, exp_final[7:0], rounded[22:0]};
             r_zero <= (exp_final == 12'sd0) && (rounded[22:0] == 23'b0);
-            r_unf  <= sub_path & inexact_raw;           // tiny AND inexact
+            r_unf  <= tiny_after_round & inexact_raw;   // tiny after rounding AND inexact
             r_inx  <= inexact_raw;
         end
     end

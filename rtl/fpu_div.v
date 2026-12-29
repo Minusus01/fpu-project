@@ -10,8 +10,6 @@ module fpu_div (
     input wire        a_nan,
     input wire        a_inf,
     input wire        a_zero,
-    input wire        a_norm,
-    input wire        a_sub,
 
     // Inputs from Unpacker (operand B)
     input wire        sign_b,
@@ -20,8 +18,6 @@ module fpu_div (
     input wire        b_nan,
     input wire        b_inf,
     input wire        b_zero,
-    input wire        b_norm,
-    input wire        b_sub,
 
     // Unnormalized outputs to Post-processing
     output reg              sign_out,
